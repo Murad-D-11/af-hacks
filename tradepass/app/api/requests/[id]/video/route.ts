@@ -4,6 +4,7 @@ export const dynamic = 'force-dynamic';
 import fs from 'fs';
 import path from 'path';
 import { readDb } from '@/lib/store';
+import { VIDEOS_DIR } from '@/lib/paths';
 
 export async function GET(req: Request, { params }: { params: { id: string } }) {
   const db = readDb();
@@ -12,7 +13,7 @@ export async function GET(req: Request, { params }: { params: { id: string } }) 
     return new Response('Not found', { status: 404 });
   }
 
-  const filePath = path.join(process.cwd(), 'data', 'videos', request.videoFile);
+  const filePath = path.join(VIDEOS_DIR, request.videoFile);
   if (!fs.existsSync(filePath)) {
     return new Response('Not found', { status: 404 });
   }

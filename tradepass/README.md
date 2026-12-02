@@ -99,6 +99,14 @@ To capture a live (or simulated) session for a pitch video, screen-record with *
 - **Windows Game Bar**: `Win + G`, then the record button — make sure "Record audio when I record a game or app" (or the equivalent "capture system audio" toggle) is on.
 - **OBS Studio**: add a "Desktop Audio" source alongside the browser window/display capture, so both the assistant's TTS and the employer's mic get mixed into one recording.
 
+## Deploying to Vercel
+
+1. Import the repo in Vercel and set **Root Directory** to `tradepass`.
+2. Set env vars: `NEXT_PUBLIC_VOICE_MODE=simulated` (the default if unset; no ElevenLabs keys needed) and `NEXT_PUBLIC_APP_URL=https://<your-deployment>.vercel.app`.
+3. Deploy.
+
+Vercel's filesystem is read-only except `/tmp`, so when `VERCEL` is set the app stores `db.json` and recorded videos under `/tmp/tradepass/` (see `lib/paths.ts`). The db is seeded with the demo worker on first access. `/tmp` is per-instance and ephemeral: data can reset on cold starts, and `POST /api/demo/reset` re-seeds it. Fine for a demo, not for real data.
+
 ## Disclaimers
 
 This is a hackathon MVP, not production software. It does not perform identity verification, face matching, or document checks; it does not submit anything to Skilled Trades Ontario; and it does not send real emails, WhatsApp messages, or phone calls. All seeded worker and employer data is fictional. Skilled Trades Ontario makes all licensing decisions — TradePass never guarantees a licence.

@@ -4,11 +4,12 @@ import crypto from 'crypto';
 import type { Worker, Employment, VerificationRequest, WorkerDetail, AuditEvent } from './types';
 
 export type DB = { workers: Worker[]; employments: Employment[]; requests: VerificationRequest[] };
-const DB_PATH = path.join(process.cwd(), 'data', 'db.json');
-const empty = (): DB => ({ workers: [], employments: [], requests: [] });
+import { DB_PATH } from './paths';
+import { buildSeed } from './seed';
 
 export function readDb(): DB {
-  if (!fs.existsSync(DB_PATH)) return empty();
+  // First run (or a cold serverless instance with an empty /tmp): seed the demo data.
+  if (!fs.existsSync(DB_PATH)) writeDb(buildSeed('full'));
   return JSON.parse(fs.readFileSync(DB_PATH, 'utf8')) as DB;
 }
 export function writeDb(db: DB) {

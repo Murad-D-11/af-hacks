@@ -20,7 +20,7 @@ import type {
 import { hoursFor, monthEn } from '../hours';
 import { DUTIES_309A } from '../skills/309A';
 
-const VIDEOS_DIR = path.join(process.cwd(), 'data', 'videos');
+import { VIDEOS_DIR } from '../paths';
 
 export interface SaveVideoResult {
   videoFile: string; // relative filename, e.g. '<requestId>.webm'
