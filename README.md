@@ -2,7 +2,7 @@
 
 Helps internationally trained tradespeople get licensed in Ontario. Former employers abroad confirm the facts on recorded video, in their own language and on their own schedule, and TradePass packages that into an evidence file.
 
-[Devpost](https://devpost.com/software/tradepass-3nr1es) · [Demo video](https://vimeo.com/1230687991) · [Setup and full documentation](tradepass/README.md)
+[Portfolio write-up](https://dashdamirovmurad.com/projects.html#trade_pass) · [Devpost](https://devpost.com/software/tradepass-3nr1es) · [Demo video](https://vimeo.com/1230687991) · [Setup and full documentation](tradepass/README.md)
 
 ![The contractor dashboard, with fictional demo workers](docs/tradepass-dashboard.jpg)
 
